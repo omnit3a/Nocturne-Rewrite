@@ -214,6 +214,15 @@ static fe_Object * e_scripting_cfunc_modulo (fe_Context * context, fe_Object * a
   return fe_number(context, result);
 }
 
+// fe doesnt have built-in greater than operator for some reason, so i added this.
+static fe_Object * e_scripting_cfunc_greater_than (fe_Context * context, fe_Object * args) {
+  int a = fe_tonumber(context, fe_nextarg(context, &args));
+  int b = fe_tonumber(context, fe_nextarg(context, &args));
+  int result = a > b;
+  return fe_number(context, result);
+}
+
+
 void e_scripting_register_cfuncs (e_scripting_context_t * context) {
   fe_set(context->context,
 	 fe_symbol(context->context, "register-obj"),
@@ -238,4 +247,8 @@ void e_scripting_register_cfuncs (e_scripting_context_t * context) {
   fe_set(context->context,
   	 fe_symbol(context->context, "mod"),
   	 fe_cfunc(context->context, e_scripting_cfunc_modulo));
+
+  fe_set(context->context,
+  	 fe_symbol(context->context, ">"),
+  	 fe_cfunc(context->context, e_scripting_cfunc_greater_than));
 }

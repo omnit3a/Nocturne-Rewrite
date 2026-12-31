@@ -15,8 +15,15 @@
 #include <project/p_world.h>
 
 int main (int argc, char ** argv) {
+  // TODO: replace fe with either embedded racket or common lisp.
+  //       fe is janky and incomplete. i just started using it cause it was
+  //       the most easily embeddable lisp dialect i could find after minimal
+  //       searching.
+  //       it also might be worth it to just switch to lua, as thats easy
+  //       to embed and has lots of docs. but i also really want to use lisp
+  //       cause no one ever shows lisp dialects enough love :(
   e_scripting_context_t scripting_context = e_scripting_create_context(16384);
-  e_scripting_register_cfuncs(&scripting_context);
+  e_scripting_register_cfuncs(&scripting_context);  
   
   e_input_initialize_state();
   printf("Compiled on %s @ %s\n", __DATE__, __TIME__);
@@ -34,9 +41,12 @@ int main (int argc, char ** argv) {
   // initialize world data
   p_world_data_init(p_world_width, p_world_length, p_world_depth);
   p_world_data_t * world_data = p_world_data_get_all();
-
+  // register scripting functions for worldgen stuff
+  p_world_scripting_register_cfuncs(&scripting_context);
+  
   // generate world, terrain and so on
-  p_world_generate_terrain(world_data);
+  // TODO: make fe scripts able to get world data and world_data_t parameters
+  e_scripting_run_script(scripting_context.context, "assets/scripts/world-gen.fe");
   
   // main event loop
   bool should_quit = false;

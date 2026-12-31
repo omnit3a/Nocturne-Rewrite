@@ -7,6 +7,7 @@
 
 // internal headers
 #include <engine/e_object_data.h>
+#include <engine/e_scripting.h>
 
 // allows for extensible world data
 typedef struct p_world_data_s {
@@ -28,7 +29,8 @@ p_world_data_t * p_world_data_get_all();
 e_object_data_t p_world_data_get_object_at(int x, int y, int z);
 void p_world_data_set_object_at(int x, int y, int z, e_object_data_t * object);
 
-p_world_pos_t p_world_1d_to_3d (p_world_data_t * data, int index);
-void p_world_generate_terrain(p_world_data_t * data);
+p_world_pos_t p_world_1d_to_3d(p_world_data_t * data, int index);
+int p_world_3d_to_1d(p_world_data_t * data, int x, int y, int z);
+void p_world_scripting_register_cfuncs(e_scripting_context_t * context);
 
 #endif
