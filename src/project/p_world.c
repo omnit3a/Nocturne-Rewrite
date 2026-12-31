@@ -16,6 +16,7 @@
 // internal headers
 #include <project/p_world.h>
 #include <engine/e_object_data.h>
+#include <engine/e_scripting.h>
 
 p_world_data_t world_data;
 
@@ -49,7 +50,7 @@ void p_world_data_set_object_at(int x, int y, int z, e_object_data_t * object) {
   world_data.objects[index] = object->id;
 }
 
-p_world_pos_t p_world_1d_to_3d (p_world_data_t * data, int index) {
+p_world_pos_t p_world_1d_to_3d(p_world_data_t * data, int index) {
   int z = index % data->depth;
   int y = (index / data->depth) % data->length;
   int x = index / (data->length * data->depth);
@@ -61,22 +62,25 @@ p_world_pos_t p_world_1d_to_3d (p_world_data_t * data, int index) {
   return result;
 }
 
-void p_world_generate_terrain(p_world_data_t * data) {
-  // make this scriptable with .fe
-  const int world_data_size = data->width * data->length * data->depth;
-  for (int i = 0 ; i < world_data_size ; i++) {
-    p_world_pos_t pos = p_world_1d_to_3d(data, i);
-    int layer_block = 0;
-    
-    if (pos.z > (8 + i % 4)) {
-      layer_block = 0;
-    } else if (pos.z == (8 + i % 4)) {
-      layer_block = 1;
-    } else if (pos.z < (8 + i % 4)){
-      layer_block = 2;
-    }
+int p_world_3d_to_1d(p_world_data_t * data, int x, int y, int z) {
+  return x + data->width * (y + data->depth * z);
+}
 
-    // add
-    world_data.objects[i] = layer_block;
-  }
+
+static fe_Object * p_world_scripting_cfunc_set_object(fe_Context * context, fe_Object * args) {
+  int x = fe_tonumber(context, fe_nextarg(context, &args));
+  int y = fe_tonumber(context, fe_nextarg(context, &args));
+  int z = fe_tonumber(context, fe_nextarg(context, &args));
+  int object_id = fe_tonumber(context, fe_nextarg(context, &args));
+  
+  int index = p_world_3d_to_1d(&world_data, x, y, z);
+  world_data.objects[index] = object_id;
+
+  return fe_number(context, index);
+}
+
+void p_world_scripting_register_cfuncs(e_scripting_context_t * context) {
+  fe_set(context->context,
+	 fe_symbol(context->context, "world-set-object-at"),
+	 fe_cfunc(context->context, p_world_scripting_cfunc_set_object));
 }
