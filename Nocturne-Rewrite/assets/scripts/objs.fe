@@ -1,0 +1,16 @@
+(import "assets/scripts/std.fe")
+(import "assets/scripts/obj-init-callbacks.fe")
+(import "assets/scripts/obj-interact-callbacks.fe")
+
+; types of objects within the engine
+; todo: create enum macro
+(= TYPE-BLOCK 0)
+(= TYPE-ITEM 1)
+
+(register-obj "Air"   TYPE-BLOCK "air-init-callback" "template-interact-callback" 0)
+(register-obj "Grass" TYPE-BLOCK "grass-init-callback" "template-interact-callback" 1)
+(register-obj "Stone" TYPE-BLOCK "stone-init-callback" "template-interact-callback" 2)
+
+; (interact-obj-callback 0 0)
+; (interact-obj-callback 0 1)
+; (interact-obj-callback 0 2)

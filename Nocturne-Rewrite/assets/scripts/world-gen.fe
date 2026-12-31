@@ -1,0 +1,36 @@
+(= WORLD-DATA-WIDTH  16)
+(= WORLD-DATA-LENGTH 16)
+(= WORLD-DATA-DEPTH  16)
+(= WORLD-DATA-SIZE (* (* WORLD-DATA-WIDTH WORLD-DATA-LENGTH) WORLD-DATA-DEPTH))
+
+(= AIR-ID   0)
+(= GRASS-ID 1)
+(= STONE-ID 2)
+
+(defun 1d-to-3d (index)
+  (list (/ index (* WORLD-DATA-LENGTH WORLD-DATA-DEPTH))
+	(mod (/ index WORLD-DATA-DEPTH) WORLD-DATA-LENGTH)
+	(mod index WORLD-DATA-DEPTH)))
+
+(defun pos-x (pos)
+  (car pos))
+(defun pos-y (pos)
+  (car (cdr pos)))
+(defun pos-z (pos)
+  (car (cdr (cdr pos))))
+
+(print "[FE] Generating world...")
+(= i 0)
+(while (< i WORLD-DATA-SIZE)
+  (= pos (1d-to-3d i))
+  (= ground-level 8)
+  (= layer-block 0)
+  
+  (if (> (pos-z pos)  ground-level)   (= layer-block AIR-ID)   0) ; air
+  (if (is (pos-z pos) ground-level)   (= layer-block GRASS-ID) 0) ; grass at ground level
+  (if (< (pos-z pos)  ground-level)   (= layer-block STONE-ID) 0) ; stone underground
+  (world-set-object-at (pos-x pos)
+		       (pos-y pos)
+		       (pos-z pos)
+		       layer-block)
+  (= i (+ i 1)))
