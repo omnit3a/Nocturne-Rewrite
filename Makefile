@@ -1,13 +1,13 @@
 # tool macros
 CC = gcc
-CLIBS = -lm -lSDL2
+CLIBS = -ldl -llua -lSDL2 -L/usr/local/lib/ -lm
 CERROR = -Wall
 CFLAGS = $(CERROR) $(CLIBS) $(addprefix -I, $(HDR_PATH))
 LFLAGS = $(CFLAGS) -c
 
 # path macros
 LIB_PATH := libs
-HDR_PATH := include $(LIB_PATH)
+HDR_PATH := include $(LIB_PATH) /usr/local/include /usr/local/lib
 BIN_PATH := bin
 
 SRC_PATH := src

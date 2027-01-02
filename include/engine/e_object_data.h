@@ -5,7 +5,6 @@
 #include <stdbool.h>
 
 // external libraries
-#include <libs/fe/fe.h>
 
 // internal headers
 
@@ -29,9 +28,9 @@ typedef enum {
 typedef struct e_object_data_s {
   char * name;
   e_object_data_type_e type;
-  fe_Object * init_callback;
-  fe_Object * interact_callback;
-  fe_Object * physics_callback;
+  char * init_callback;
+  char * interact_callback;
+  char * physics_callback;
   int id;
   int texture_uv;
 

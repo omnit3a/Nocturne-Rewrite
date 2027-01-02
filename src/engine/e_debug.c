@@ -45,7 +45,7 @@ void e_debug_script_not_found (char * script_name) {
 }
 
 void e_debug_script_file_not_script (char * script_name) {
-  fprintf(stderr, "[%s - STATUS] \'%s\'\t: File is not a \'.fe\' file\n", E_DEBUG_SUBSYSTEM_SCRIPTING, script_name);
+  fprintf(stderr, "[%s - STATUS] \'%s\'\t: File is not a \'.lua\' file\n", E_DEBUG_SUBSYSTEM_SCRIPTING, script_name);
   return;
 }
 

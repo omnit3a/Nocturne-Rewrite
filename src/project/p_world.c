@@ -12,6 +12,8 @@
 #include <time.h>
 
 // external libraries
+#include <lualib.h>
+#include <lauxlib.h>
 
 // internal headers
 #include <project/p_world.h>
@@ -66,21 +68,19 @@ int p_world_3d_to_1d(p_world_data_t * data, int x, int y, int z) {
   return x + data->width * (y + data->depth * z);
 }
 
-
-static fe_Object * p_world_scripting_cfunc_set_object(fe_Context * context, fe_Object * args) {
-  int x = fe_tonumber(context, fe_nextarg(context, &args));
-  int y = fe_tonumber(context, fe_nextarg(context, &args));
-  int z = fe_tonumber(context, fe_nextarg(context, &args));
-  int object_id = fe_tonumber(context, fe_nextarg(context, &args));
+int p_world_scripting_cfunc_set_object(lua_State * context) {
+  int x = (int) lua_tonumber(context, 1);
+  int y = (int) lua_tonumber(context, 2);
+  int z = (int) lua_tonumber(context, 3);
+  int object_id = (int) lua_tonumber(context, 4);
   
   int index = p_world_3d_to_1d(&world_data, x, y, z);
   world_data.objects[index] = object_id;
 
-  return fe_number(context, index);
+  return 0;
 }
 
 void p_world_scripting_register_cfuncs(e_scripting_context_t * context) {
-  fe_set(context->context,
-	 fe_symbol(context->context, "world-set-object-at"),
-	 fe_cfunc(context->context, p_world_scripting_cfunc_set_object));
+  lua_pushcfunction(context->context, p_world_scripting_cfunc_set_object);
+  lua_setglobal(context->context, "world_set_object_at");
 }
